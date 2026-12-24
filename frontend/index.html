@@ -1,0 +1,674 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DevInsight AI</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                D
+            </div>
+
+            <div>
+
+                <h2>
+                    DevInsight AI
+                </h2>
+
+                <p>
+                    Requirement Analyzer
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <button
+                class="nav-item active"
+                type="button"
+            >
+                Dashboard
+            </button>
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                Requirements
+            </button>
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                Analysis
+            </button>
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                Conflicts
+            </button>
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                Test Cases
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+                    DevInsight AI
+                </h1>
+
+                <p>
+                    AI-powered software requirement analysis
+                </p>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+              online
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             UPLOAD CARD
+        ====================================== -->
+
+        <section class="upload-card">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Upload Requirement Document
+                </h2>
+
+                <p>
+                    Upload a PDF containing your software requirements.
+                </p>
+
+            </div>
+
+
+
+            <!-- FILE UPLOAD -->
+
+            <div class="upload-area">
+
+                <label
+                    for="fileInput"
+                    class="file-label"
+                >
+
+                    <span class="upload-icon">
+                        📄
+                    </span>
+
+                    <strong>
+                        Click to select PDF
+                    </strong>
+
+                    <span>
+                        PDF files only
+                    </span>
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,application/pdf"
+                >
+
+
+                <div
+                    id="selectedFile"
+                    class="selected-file"
+                >
+                    No file selected
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 QUESTION
+            ================================== -->
+
+            <div class="question-area">
+
+                <label
+                    for="questionInput"
+                >
+                    Ask a Question
+                </label>
+
+
+                <textarea
+                    id="questionInput"
+                    placeholder="Example: What are the missing requirements?"
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ANALYZE BUTTON
+            ================================== -->
+
+            <button
+                type="button"
+                id="analyzeBtn"
+               
+            >
+
+                Analyze Document
+
+            </button>
+
+
+
+            <!-- =================================
+                 STATUS
+            ================================== -->
+
+            <div
+                id="status"
+                class="status"
+            ></div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             DASHBOARD
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="dashboard"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Analysis Overview
+                </h2>
+
+                <p>
+                    Summary of the analyzed requirement document.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Requirements
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="requirementCount"
+                    >
+                        -
+                    </strong>
+
+                    <span class="stat-description">
+                        Total requirements
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Issues
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="issueCount"
+                    >
+                        -
+                    </strong>
+
+                    <span class="stat-description">
+                        Problems detected
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Conflicts
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="conflictCount"
+                    >
+                        -
+                    </strong>
+
+                    <span class="stat-description">
+                        Conflicts detected
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Test Cases
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="testCaseCount"
+                    >
+                        -
+                    </strong>
+
+                    <span class="stat-description">
+                        Generated test cases
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SCORE
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="analysis"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Requirement Quality
+                </h2>
+
+                <p>
+                    Overall quality score of the requirement document.
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Overall Score
+                </span>
+
+                <strong
+                    class="stat-value"
+                    id="overallScore"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+            <div
+                class="score-breakdown"
+                id="scoreBreakdown"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             AI ANSWER
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="answerSection"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    AI Answer
+                </h2>
+
+                <p>
+                    Answer generated from the uploaded document.
+                </p>
+
+            </div>
+
+
+            <div
+                class="answer-container"
+                id="answerContainer"
+            >
+
+                <div
+                    class="answer-text"
+                    id="answerText"
+                >
+                    Waiting for analysis...
+                </div>
+
+
+                <div
+                    class="findings-list"
+                    id="findingsList"
+                >
+                </div>
+
+
+                <div
+                    class="conclusion-box"
+                    id="conclusionBox"
+                >
+                </div>
+
+
+                <div
+                    class="confidence"
+                    id="confidence"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             REQUIREMENTS
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="requirements"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Requirements
+                </h2>
+
+                <p>
+                    Requirements extracted from the document.
+                </p>
+
+            </div>
+
+
+            <div
+                class="cards-container"
+                id="requirementsContainer"
+            >
+
+                <div class="empty-state">
+                    No requirements analyzed yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ISSUES
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="issues"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Requirement Issues
+                </h2>
+
+                <p>
+                    Problems identified in the requirements.
+                </p>
+
+            </div>
+
+
+            <div
+                class="cards-container"
+                id="issuesContainer"
+            >
+
+                <div class="empty-state">
+                    No issues analyzed yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CONFLICTS
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="conflicts"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Conflicts
+                </h2>
+
+                <p>
+                    Potential conflicts detected between requirements.
+                </p>
+
+            </div>
+
+
+            <div
+                class="cards-container"
+                id="conflictsContainer"
+            >
+
+                <div class="empty-state">
+                    No conflicts detected.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             TEST CASES
+        ====================================== -->
+
+        <section
+            class="page-section"
+            id="testCases"
+        >
+
+            <div class="section-title">
+
+                <h2>
+                    Generated Test Cases
+                </h2>
+
+                <p>
+                    Test cases generated from the requirements.
+                </p>
+
+            </div>
+
+
+            <div
+                class="cards-container"
+                id="testCasesContainer"
+            >
+
+                <div class="empty-state">
+                    No test cases generated yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             RAW RESULT
+        ====================================== -->
+
+        <section class="page-section">
+
+            <div class="section-title">
+
+                <h2>
+                    Backend Response
+                </h2>
+
+                <p>
+                    Raw response received from FastAPI.
+                </p>
+
+            </div>
+
+
+            <pre
+                id="result"
+                style="
+                    white-space: pre-wrap;
+                    word-wrap: break-word;
+                    background: #f8fafc;
+                    padding: 18px;
+                    border-radius: 10px;
+                    border: 1px solid #e2e8f0;
+                    overflow-x: auto;
+                "
+            >Waiting for analysis...</pre>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+```
